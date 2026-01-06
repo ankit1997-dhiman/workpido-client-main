@@ -81,7 +81,7 @@ const useApiHandler = () => {
           Authorization: "Bearer " + Cookies.get("token"),
         },
       });
-      
+
       return {
         message: `${field} Files uploaded successfully!`,
         data: res.data,
@@ -93,11 +93,18 @@ const useApiHandler = () => {
   };
 
   const prepareOrder = ({ gigId, title, type, amount, currency }) => {
+    console.log(gigId, title, type, amount, currency);
     Cookies.set(
       "order",
-      JSON.stringify({ gig: gigId, currency: currency, title: title, amount: amount, type: type })
+      JSON.stringify({
+        gig: gigId,
+        currency: currency,
+        title: title,
+        amount: amount,
+        type: type,
+      })
     );
-    push("/payment")
+    push("/payment");
   };
 
   return {
@@ -105,7 +112,7 @@ const useApiHandler = () => {
     getMediaUrl,
     mediaUrl,
     uploadAndAttachMedia,
-    prepareOrder
+    prepareOrder,
   };
 };
 

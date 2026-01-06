@@ -12,15 +12,20 @@ import {
   EditablePreview,
   EditableInput,
   HStack,
-  IconButton,
   Button,
   Text,
+  Tfoot,
 } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
-import { BsTrash } from "react-icons/bs";
 
 const EditableData = ({ defaultValue, onChange, isViewOnly }) => {
   const [data, setData] = useState(defaultValue);
+
+  console.log(99, "is view", isViewOnly);
+
+  const handleChange = (value) => {
+    setData(value);
+  };
 
   return (
     <>
@@ -29,7 +34,7 @@ const EditableData = ({ defaultValue, onChange, isViewOnly }) => {
       ) : (
         <Editable
           value={data}
-          onChange={(value) => setData(value)}
+          onChange={(value) => handleChange(value)}
           w={"full"}
           onBlur={() => onChange(data)}
         >
@@ -53,6 +58,7 @@ const PricingTable = ({ data, totalPlans, size, onUpdate, isViewOnly }) => {
         data: {
           "Attribute Name": new Array(totalPlans).fill("Value"),
         },
+        price: new Array(totalPlans).fill("Enter the Price"),
       });
     }
   }, [data, totalPlans]);
@@ -111,42 +117,72 @@ const PricingTable = ({ data, totalPlans, size, onUpdate, isViewOnly }) => {
     setTableData(updatedTableData);
   }
 
+  // function handleRowAdd(clickedAttribute) {
+  //   // If no specific attribute is provided, add a row at the end
+  //   if (!clickedAttribute) {
+  //     const newAttribute = `NewAttribute_${Date.now()}`; // Generates a unique name
+  //     const dummyValues = new Array(tableData.plans.length).fill("DummyValue");
+
+  //     // Create a copy of the existing tableData
+  //     const updatedTableData = { ...tableData };
+
+  //     // Insert the new attribute and its corresponding data at the end in the copy
+  //     updatedTableData.attributes.push(newAttribute);
+  //     updatedTableData.data[newAttribute] = [...dummyValues];
+
+  //     // Set the updated tableData state
+  //     setTableData(updatedTableData);
+  //     return;
+  //   }
+
+  //   // Find the index of the clicked attribute
+  //   const attributeIndex = tableData.attributes.indexOf(clickedAttribute);
+
+  //   if (attributeIndex !== -1) {
+  //     // Create a new attribute with a unique name and an array of dummy values
+  //     const newAttribute = `NewAttribute_${Date.now()}`; // Generates a unique name
+  //     const dummyValues = new Array(tableData.plans.length).fill("DummyValue");
+
+  //     // Create a copy of the existing tableData
+  //     const updatedTableData = { ...tableData };
+
+  //     // Insert the new attribute and its corresponding data right after the clicked attribute in the copy
+  //     updatedTableData.attributes.splice(attributeIndex + 1, 0, newAttribute);
+  //     updatedTableData.data[newAttribute] = [...dummyValues];
+
+  //     // Set the updated tableData state
+  //     setTableData(updatedTableData);
+  //   }
+  // }
   function handleRowAdd(clickedAttribute) {
-    // If no specific attribute is provided, add a row at the end
-    if (!clickedAttribute) {
-      const newAttribute = `NewAttribute_${Date.now()}`; // Generates a unique name
-      const dummyValues = new Array(tableData.plans.length).fill("DummyValue");
+    setTableData((prev) => {
+      const newAttribute = `NewAttribute_${Date.now()}`;
+      const dummyValues = Array(prev.plans.length).fill("DummyValue");
 
-      // Create a copy of the existing tableData
-      const updatedTableData = { ...tableData };
+      const insertIndex = clickedAttribute
+        ? prev.attributes.indexOf(clickedAttribute) + 1
+        : prev.attributes.length;
 
-      // Insert the new attribute and its corresponding data at the end in the copy
-      updatedTableData.attributes.push(newAttribute);
-      updatedTableData.data[newAttribute] = [...dummyValues];
+      // If clickedAttribute is provided but not found, do nothing
+      if (clickedAttribute && insertIndex === 0) return prev;
 
-      // Set the updated tableData state
-      setTableData(updatedTableData);
-      return;
-    }
-
-    // Find the index of the clicked attribute
-    const attributeIndex = tableData.attributes.indexOf(clickedAttribute);
-
-    if (attributeIndex !== -1) {
-      // Create a new attribute with a unique name and an array of dummy values
-      const newAttribute = `NewAttribute_${Date.now()}`; // Generates a unique name
-      const dummyValues = new Array(tableData.plans.length).fill("DummyValue");
-
-      // Create a copy of the existing tableData
-      const updatedTableData = { ...tableData };
-
-      // Insert the new attribute and its corresponding data right after the clicked attribute in the copy
-      updatedTableData.attributes.splice(attributeIndex + 1, 0, newAttribute);
-      updatedTableData.data[newAttribute] = [...dummyValues];
-
-      // Set the updated tableData state
-      setTableData(updatedTableData);
-    }
+      return {
+        ...prev,
+        attributes: [
+          ...prev.attributes.slice(0, insertIndex),
+          newAttribute,
+          ...prev.attributes.slice(insertIndex),
+        ],
+        data: {
+          ...prev.data,
+          [newAttribute]: dummyValues,
+        },
+        // price: {
+        //   ...prev.price,
+        //   [newAttribute]: dummyValues,
+        // },
+      };
+    });
   }
 
   function handleRowDelete(attributeToDelete) {
@@ -233,9 +269,32 @@ const PricingTable = ({ data, totalPlans, size, onUpdate, isViewOnly }) => {
                 </Tr>
               ))}
             </Tbody>
+            <Tfoot bgColor="#f6f6f6">
+              <Tr>
+                <Th borderRight="1px" fontWeight="bold">
+                  Price
+                </Th>
+
+                {tableData?.price?.map((data, key) => (
+                  <Th borderRight={"1px"} key={key} py={6} color={"#000"}>
+                    <EditableData
+                      isViewOnly={isViewOnly}
+                      defaultValue={data}
+                      onChange={(data) =>
+                        handleDataUpdate({
+                          propertyToUpdate: "plans",
+                          index: key,
+                          data: data,
+                        })
+                      }
+                    />
+                  </Th>
+                ))}
+              </Tr>
+            </Tfoot>
           </Table>
         </TableContainer>
-        {!isViewOnly ? null : (
+        {isViewOnly ? null : (
           <>
             <HStack justifyContent={"flex-end"} py={4}>
               <Button

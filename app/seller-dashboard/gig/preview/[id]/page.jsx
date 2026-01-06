@@ -66,6 +66,7 @@ const ArticleDetails = ({ params }) => {
   const [sellerGigs, setSellerGigs] = useState([]);
   const [categoryGigs, setCategoryGigs] = useState([]);
 
+  console.log(data);
   useEffect(() => {
     const banners = data?.banners || [{ url: "" }];
     let mediaUrls = [];
@@ -498,6 +499,7 @@ const ArticleDetails = ({ params }) => {
                       type: plan?.name,
                     })
                   }
+                  className="bsdk"
                 />
               )}
 

@@ -76,6 +76,11 @@ const CreateGig = () => {
       attachments: null,
     },
     onSubmit: async (values) => {
+      console.log(
+        values.pricingTable.attributes,
+        99,
+        "laaaaaaaaaaaaaaaaaaaaaaaaaa"
+      );
       try {
         if (!values.banners) {
           toast.error("You must upload atleast 1 banner");
@@ -85,42 +90,42 @@ const CreateGig = () => {
           toast.error("Please select a valid Category and Sub-Category");
           return;
         }
-        if (values.pricingModel == "plans") {
-          if (
-            !values.pricingTable?.attributes?.includes("Pricing") &&
-            !values.pricingTable?.attributes?.includes("Price")
-          ) {
-            toast.warning("Please add a Price row in your Table");
-            return;
-          }
-          if (
-            (values.pricingTable?.attributes?.includes("Pricing") &&
-              values.pricingTable?.attributes?.includes("Price")) ||
-            values.pricingTable?.attributes?.filter(
-              (attribute) =>
-                attribute?.toLowerCase().includes("price") ||
-                attribute?.toLowerCase().includes("pricing")
-            )?.length >= 2
-          ) {
-            toast.warning("You can not add 2 Pricing rows in your Table");
-            return;
-          }
-          if (
-            !values.pricingTable?.attributes?.includes("Revisions") &&
-            !values.pricingTable?.attributes?.includes("Revision")
-          ) {
-            toast.warning("Please add a Revision row in your Table");
-            return;
-          }
-          if (
-            values.pricingTable?.attributes?.filter((attribute) =>
-              attribute?.toLowerCase().includes("revision")
-            )?.length >= 2
-          ) {
-            toast.warning("You can not add 2 Revision rows in your Table");
-            return;
-          }
-        }
+        // if (values.pricingModel == "plans") {
+        //   if (
+        //     !values.pricingTable?.attributes?.includes("Pricing") &&
+        //     !values.pricingTable?.attributes?.includes("Price")
+        //   ) {
+        //     toast.warning("Please add a Price row in your Table");
+        //     return;
+        //   }
+        //   if (
+        //     (values.pricingTable?.attributes?.includes("Pricing") &&
+        //       values.pricingTable?.attributes?.includes("Price")) ||
+        //     values.pricingTable?.attributes?.filter(
+        //       (attribute) =>
+        //         attribute?.toLowerCase().includes("price") ||
+        //         attribute?.toLowerCase().includes("pricing")
+        //     )?.length >= 2
+        //   ) {
+        //     toast.warning("You can not add 2 Pricing rows in your Table");
+        //     return;
+        //   }
+        //   if (
+        //     !values.pricingTable?.attributes?.includes("Revisions") &&
+        //     !values.pricingTable?.attributes?.includes("Revision")
+        //   ) {
+        //     toast.warning("Please add a Revision row in your Table");
+        //     return;
+        //   }
+        //   if (
+        //     values.pricingTable?.attributes?.filter((attribute) =>
+        //       attribute?.toLowerCase().includes("revision")
+        //     )?.length >= 2
+        //   ) {
+        //     toast.warning("You can not add 2 Revision rows in your Table");
+        //     return;
+        //   }
+        // }
         setLoading(true);
         toast.info("Please wait while we upload your Gig");
         const formData = new FormData();
@@ -684,7 +689,7 @@ const CreateGig = () => {
                         </Text>
                         <Text fontSize={"xs"}>
                           <span style={{ fontWeight: "bold" }}>
-                            Plan Based:{" "}
+                            Plan Based:
                           </span>
                           You'll be able to create different plans for different
                           requirements.
@@ -778,7 +783,7 @@ const CreateGig = () => {
                       onUpdate={(data) =>
                         Formik.setFieldValue("pricingTable", data)
                       }
-                      isViewOnly={true}
+                      isViewOnly={false}
                     />
                   </Box>
                 ) : null}
