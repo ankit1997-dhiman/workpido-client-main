@@ -57,7 +57,7 @@ const ArticleDetails = ({ params }) => {
   const { id } = params;
   const { push } = useRouter();
   const { getAvatar } = useAuth();
-  const { getMediaUrl, prepareOrder } = useApiHandler();
+  const { getMediaUrl, prepareOrder, loading } = useApiHandler();
 
   const [data, setData] = useState(null);
   const [sellerAvatar, setSellerAvatar] = useState("");
@@ -172,7 +172,7 @@ const ArticleDetails = ({ params }) => {
           >
             Order for {data?.seller?.currency?.symbol}
             {data?.pricingModel == "plans"
-              ? data?.startingPrice
+              ? data?.fixedPrice
               : data?.pricingModel == "fixed"
               ? data?.fixedPrice
               : data?.hourlyPrice}
@@ -544,15 +544,8 @@ const ArticleDetails = ({ params }) => {
               ) : (
                 <PlanAccordion
                   data={data?.pricingTable}
-                  onClick={(plan) =>
-                    prepareOrder({
-                      title: data?.title,
-                      currency: data?.seller?.currency?.isoCode,
-                      amount: plan?.amount,
-                      gigId: id,
-                      type: plan?.name,
-                    })
-                  }
+                  loading={loading}
+                  gig={data}
                 />
               )}
 

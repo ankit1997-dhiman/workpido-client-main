@@ -173,7 +173,7 @@ const ArticleDetails = ({ params }) => {
           >
             Order for {data?.seller?.currency?.symbol}
             {data?.pricingModel == "plans"
-              ? data?.startingPrice
+              ? data?.fixedPrice
               : data?.pricingModel == "fixed"
               ? data?.fixedPrice
               : data?.hourlyPrice}

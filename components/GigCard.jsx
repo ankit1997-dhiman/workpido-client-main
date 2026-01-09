@@ -115,18 +115,18 @@ const DesktopLayout = ({ gig, bannerImageUrls, sellerAvatar }) => {
           transitionDelay={1}
           className="h-full"
         >
-          <Box
-            h={"36"}
-            bg={"gray.100"}
-            mt={-6}
-            mx={-6}
-            mb={6}
-            pos={"relative"}
-            overflow={"hidden"}
-          >
-            <ImageSlider images={bannerImageUrls} />
-          </Box>
           <Link href={`/article-details/${gig?.id}`}>
+            <Box
+              h={"36"}
+              bg={"gray.100"}
+              mt={-6}
+              mx={-6}
+              mb={6}
+              pos={"relative"}
+              overflow={"hidden"}
+            >
+              <ImageSlider images={bannerImageUrls} />
+            </Box>
             <Stack borderBottom={"1px"} pb={2}>
               <Text
                 // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -148,7 +148,7 @@ const DesktopLayout = ({ gig, bannerImageUrls, sellerAvatar }) => {
                   {gig?.seller?.currency?.symbol ?? "₹"}
                   {/* {gig?.minPrice}{" "} */}
                   {gig?.pricingModel == "plans"
-                    ? gig?.startingPrice
+                    ? gig?.fixedPrice
                     : gig?.pricingModel == "fixed"
                     ? gig?.fixedPrice
                     : gig?.hourlyPrice}

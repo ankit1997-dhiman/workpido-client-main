@@ -282,7 +282,7 @@ const PricingTable = ({ data, totalPlans, size, onUpdate, isViewOnly }) => {
                       defaultValue={data}
                       onChange={(data) =>
                         handleDataUpdate({
-                          propertyToUpdate: "plans",
+                          propertyToUpdate: "price",
                           index: key,
                           data: data,
                         })

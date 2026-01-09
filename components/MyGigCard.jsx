@@ -1,5 +1,6 @@
 "use client";
 import useApiHandler from "@/hooks/useApiHandler";
+import { useGig } from "@/hooks/useGig";
 import { API } from "@/lib/api";
 import {
   Box,
@@ -20,16 +21,11 @@ import {
   useDisclosure,
 } from "@chakra-ui/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { HiPencil } from "react-icons/hi";
 import { IoMdCart, IoMdEye, IoMdWarning } from "react-icons/io";
-import {
-  MdContentCopy,
-  MdDelete,
-  MdPause,
-  MdPlayArrow,
-  MdPlayCircle,
-} from "react-icons/md";
+import { MdContentCopy, MdDelete, MdPause, MdPlayArrow } from "react-icons/md";
 import { TbCoin } from "react-icons/tb";
 import { toast } from "react-toastify";
 
@@ -48,7 +44,8 @@ const MyGigCard = ({
 }) => {
   const { getMediaUrl } = useApiHandler();
   const { isOpen, onOpen, onClose } = useDisclosure();
-
+  const router = useRouter();
+  const { deleteGig, loading } = useGig(); // ✅ use loading
   const [bannerUrl, setBannerUrl] = useState(
     "https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png"
   );
@@ -63,6 +60,16 @@ const MyGigCard = ({
       toast.error("Error while updating Gig");
     }
   }
+
+  const handleDelete = async () => {
+    const success = await deleteGig(id);
+
+    if (success) {
+      onClose();
+      onUpdate?.(); // refresh list
+      router.refresh();
+    }
+  };
 
   useEffect(() => {
     if (!banner) return;
@@ -106,13 +113,15 @@ const MyGigCard = ({
                   icon={<MdDelete />}
                   onClick={onOpen}
                 />
-                <IconButton variant={"ghost"} icon={<MdContentCopy />} />
+                {/* <IconButton variant={"ghost"} icon={<MdContentCopy />} /> */}
                 <IconButton
                   variant={"ghost"}
                   onClick={() => updateGig({ isActive: !isActive })}
                   icon={isActive ? <MdPause /> : <MdPlayArrow />}
                 />
-                <IconButton variant={"ghost"} icon={<HiPencil />} />
+                <Link href={`/seller-dashboard/work/edit/${id}`}>
+                  <IconButton variant={"ghost"} icon={<HiPencil />} />
+                </Link>
               </HStack>
             </Stack>
             <Stack
@@ -208,7 +217,8 @@ const MyGigCard = ({
               <Button
                 fontWeight={"medium"}
                 colorScheme="red"
-                onClick={() => updateGig({ status: "deleted" })}
+                isLoading={loading.delete}
+                onClick={() => handleDelete(id)}
               >
                 Delete
               </Button>

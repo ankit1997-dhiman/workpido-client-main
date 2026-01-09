@@ -13,6 +13,7 @@ const useApiHandler = () => {
   const { push } = useRouter();
 
   const Toast = useToast();
+  const [loading, setLoading] = useState(false);
   const [mediaUrl, setMediaUrl] = useState("");
 
   const handleError = (error, title) => {
@@ -93,18 +94,27 @@ const useApiHandler = () => {
   };
 
   const prepareOrder = ({ gigId, title, type, amount, currency }) => {
-    console.log(gigId, title, type, amount, currency);
-    Cookies.set(
-      "order",
-      JSON.stringify({
-        gig: gigId,
-        currency: currency,
-        title: title,
-        amount: amount,
-        type: type,
-      })
-    );
-    push("/payment");
+    try {
+      setLoading(true);
+
+      console.log(gigId, title, type, amount, currency);
+
+      Cookies.set(
+        "order",
+        JSON.stringify({
+          gig: gigId,
+          currency,
+          title,
+          amount,
+          type,
+        })
+      );
+
+      push("/payment");
+    } finally {
+      // optional: keep true if you don't want flicker before route change
+      setLoading(false);
+    }
   };
 
   return {
@@ -113,6 +123,7 @@ const useApiHandler = () => {
     mediaUrl,
     uploadAndAttachMedia,
     prepareOrder,
+    loading,
   };
 };
 

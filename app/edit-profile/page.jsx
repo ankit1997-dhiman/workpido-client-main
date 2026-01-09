@@ -153,7 +153,6 @@ const EditProfile = () => {
           ...values,
           country: values?.country?.value,
         });
-        console.log(res);
 
         if (avatar) {
           await uploadAndAttachMedia({

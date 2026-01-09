@@ -53,7 +53,6 @@ const GigDetail = ({ params }) => {
       order_id: res.payment_url.order.id,
 
       handler: async function (response) {
-        console.log(response, "dfasdfas");
         if (!response.razorpay_signature) {
           console.error("Missing razorpay_signature!");
           return;
